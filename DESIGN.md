@@ -171,8 +171,69 @@ The shared Python validator checks canonical structure, declared dispatch mode, 
 
 Agents must call the tool; it cannot prove a human actually approved a revision, authenticate agent provenance, test code, verify claimed evidence, prevent direct file edits, or launch agents. No runtime enforcement is added.
 
-The harness is globally installed in `~/.swe-harness/`, with managed instruction references and skill links for Codex, Claude Code and GitHub Copilot. Task artifacts stay in the project-local ignored `.swe/` directory through Git local exclude, leaving tracked project files unchanged by installation. Reuse existing project knowledge, invariants, tests and benchmarks; no prescribed project structure. No custom orchestrator, hooks, database or runtime dependencies beyond Python and Git.
+The harness is globally installed in `~/.swe-harness/`, with managed instruction references and skill links for Codex, Claude Code and GitHub Copilot CLI. Task artifacts stay in the project-local ignored `.swe/` directory through Git local exclude, leaving tracked project files unchanged by installation. Reuse existing project knowledge, invariants, tests and benchmarks; no prescribed project structure. No custom orchestrator, hooks, database or runtime dependencies beyond Python and Git.
 
 ## 7. Practical evaluation
 
 Use actual nontrivial feature, debugging, optimization, refactoring and migration tasks. Provide initial intent and a clean baseline, not a precomputed design. The human answers consequential questions and explicitly approves each current artifact. For a supervised evaluation only, a test agent may simulate the human role when explicitly designated by the test owner; this is not permission for a Planner or Reviewer to self-approve. Exercise both human approval checkpoints, rejection/revision, advisory review without final approval, and both independent-review and no-review paths, each fixed dispatch mode in separate tasks where supported. Evaluate actual correctness and regressions, alignment quality, concrete planning, useful independent findings, feedback recovery, autonomy, total tokens/time, repeated exploration and document/coordination overhead. A structural PASS is not evidence of an effective harness. Record failures without silently changing the harness or taking over a role. Unit tests validate the software contracts, not real coding-agent performance.
+
+## Usage reference
+
+### Installation reference
+
+Run the installer from the source directory containing `install.py`. Select the integrations you want to configure. During an upgrade, list all clients you already use because they share the central package. Each command below is a separate example.
+
+```sh
+python install.py install --agent codex
+python install.py install --agent codex claude-code --update
+python install.py uninstall --agent codex
+```
+
+`--agent all` selects all three integrations. Start fresh sessions after installing or upgrading. Uninstall detaches the selected integrations and leaves the central package and task records on disk.
+
+| Client | Instruction file (default) | Skills directory (default) |
+|---|---|---|
+| Codex | `~/.codex/AGENTS.md` | `~/.agents/skills/` |
+| Claude Code | `~/.claude/CLAUDE.md` | `~/.claude/skills/` |
+| [GitHub Copilot CLI](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-config-dir-reference) | `~/.copilot/copilot-instructions.md` | `~/.copilot/skills/` |
+
+The installer preserves unrelated instructions and rejects conflicting skill paths. It uses a nonempty Codex `AGENTS.override.md` when present and honors `CODEX_HOME`, `CLAUDE_CONFIG_DIR`, and `COPILOT_HOME` for the corresponding config locations. On Windows it attempts a directory junction if symlink creation fails. Install and upgrade leave existing task artifacts in place. For older installations, the installer detaches managed retired-role links and archives retired central skills outside `skills/`. It leaves unrelated same-name skills in place and prints a warning.
+
+For a new structured task, the Planner initializes Git's local exclude. You can also do that from the project repository.
+
+```sh
+python "$HOME/.swe-harness/install.py" init-project .
+```
+
+The installer adds `/.swe/` to the repository's local exclude and checks that the rule is effective. The files are local to their worktree. Keep a copy if you need to resume the task in a different checkout.
+
+### Validator reference
+
+Use the absolute path of the installed validator and the actual task directory. The examples below use PowerShell.
+
+```powershell
+$v = "$HOME/.swe-harness/scripts/validate.py"
+$t = ".swe/tasks/json-export"
+python $v $t --entry planner
+python $v $t --status --details
+```
+
+`--entry` accepts `planner`, `reviewer`, `implementor`, and `verifier`. It reports incoming feedback for the selected role. `--status` reports the declared mode and next handoff. When it reports `Next role: human`, wait for the human's decision. An exit code of zero from either query means the query succeeded.
+
+Run the stage check for the relevant handoff, for example `python $v $t --stage plan`. The [stage table](#6-deterministic-validator-and-deployment) lists all accepted stages and what they check. See [AGENTS.md](AGENTS.md) for feedback syntax and role obligations.
+
+### Resuming existing tasks
+
+Stop active roles and back up the task artifacts before adapting them to current contracts.
+
+- Obtain explicit human approval of the current intent and plan revisions. Record `Human approved revision: <n>` for each approved artifact. A READY status or favorable review alone is insufficient.
+- If dispatch mode is missing, have the human select one and record it in `INTENT.md`. Adding that field alone does not invalidate existing evidence or require a new engineering revision.
+- Preserve historical feedback and resolutions. Migrate active feedback owned by retired roles explicitly. A missing plan-review policy means `NOT_REQUIRED`. The legacy `APPROVED` reviewer verdict records favorable advice only.
+
+### Running tests
+
+```sh
+python -m unittest discover -s tests -v
+```
+
+The tests exercise installer behavior and artifact contracts. Use real tasks to evaluate agent behavior and delivery quality.
