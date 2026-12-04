@@ -3,7 +3,7 @@
 - Revision: 1
 - Status: DRAFT
 - Human approved revision: None
-<!-- Record the current revision only after explicit human confirmation; otherwise None. READY requires current approval. -->
+<!-- Keep None when presenting this draft. Record the current revision and set READY only after a later human message explicitly approves the presented on-disk revision. -->
 - Dispatch mode: <INDEPENDENT_SESSIONS or NATIVE_SUBAGENTS>
 <!-- Human selects exactly one mode before the task starts. This is task-level scheduling policy, not Plan mode. Do not change it during the task. -->
 

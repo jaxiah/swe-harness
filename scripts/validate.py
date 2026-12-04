@@ -423,7 +423,7 @@ class Check:
         if errors and any(r['target'] == 'planner' and r['severity'] == 'BLOCKING' for r in pending):
             return 'planner', 'Resolve incoming feedback and prepare intent for human confirmation.', errors
         if errors:
-            return 'human', 'Confirm current INTENT.md with Planner; wait for explicit approval.', errors
+            return 'human', 'Review the on-disk INTENT.md draft, then explicitly approve the presented revision in a later reply.', errors
         if missing('PLAN.md'):
             return 'planner', 'Create PLAN.md from approved intent.', []
         errors = gate('plan-draft')

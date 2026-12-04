@@ -66,9 +66,10 @@ Planner owns scheduling using the coding agent's native subagent tools. It dispa
 
 ## Human approval (both modes)
 
-Both checkpoints are mandatory. Review the current INTENT.md draft, discuss changes, then explicitly approve that revision. Review the current PLAN.md draft, discuss any technical details, and choose whether to request independent review. If requested, review findings come back to you and Planner; only you may approve the final plan, even if Reviewer reports no blocking findings. Example messages:
+Both checkpoints are mandatory. Discuss the requirements and authorize Planner to write INTENT.md when ready. Planner shows the on-disk draft and revision and ends the turn. Review the file and explicitly approve it in a later reply before Planner writes PLAN.md. Planner presents the plan draft in the same way. You can discuss changes or request independent review before approving the plan. After any requested review, only you may approve the final plan. Example messages, sent at the corresponding steps:
 
 ```text
+Write INTENT.md as a draft for me to review, then stop.
 Approve INTENT.md revision 1. Proceed to planning.
 Request independent plan review of PLAN.md revision 1.
 Approve PLAN.md revision 1. Proceed to implementation.

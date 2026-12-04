@@ -4,7 +4,7 @@
 - Based on intent revision: <n>
 - Status: DRAFT
 - Human approved revision: None
-<!-- Set READY and record current revision only after explicit human approval of this plan, after any requested review. -->
+<!-- Keep None when presenting this draft. Set READY and record the current revision only after a later human message approves the presented plan, after any requested review. -->
 <!-- Only if human explicitly accepts an adverse review: add the metadata list fields `- Human accepted review risks revision: <n>` and `- Human accepted review risks: <specific findings and rationale>`. -->
 - Plan review: NOT_REQUIRED
 <!-- Set REQUIRED only on human request; do not downgrade without human authorization. The reviewer advises; only human approves. -->

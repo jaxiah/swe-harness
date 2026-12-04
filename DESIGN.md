@@ -41,8 +41,8 @@ Human participates in both intent and technical design, and is the **sole final 
 
 ### Two mandatory human checkpoints
 
-1. **Intent:** Planner investigates feasibility and discusses consequential decisions, writes INTENT.md as DRAFT, presents the exact revision and stops. Read-only investigation and comparison of technical alternatives are allowed before confirmation, but formal PLAN.md must wait. Only explicit human confirmation of the current intent permits READY and formal planning.
-2. **Plan:** Planner develops a concrete design or bounded search strategy, writes PLAN.md as DRAFT, presents the exact revision and stops. Human can discuss details, request changes, request independent advice, or approve. If review is requested, Reviewer may inspect the unapproved draft. Findings return to Human and Planner; a favorable review never substitutes for the final human approval. Material changes require another applicable checkpoint.
+1. **Intent:** Planner investigates feasibility and discusses consequential decisions. When the human authorizes drafting, Planner writes INTENT.md as DRAFT, presents the on-disk file and revision, and ends the turn. The discussion and draft request grant no approval of the file. Explicit human approval in a later message authorizes marking that revision READY and preparing formal PLAN.md. Read-only investigation and comparison of technical alternatives are available during alignment.
+2. **Plan:** Planner develops a concrete design or bounded search strategy, writes PLAN.md as DRAFT, presents the on-disk file and revision, and ends the turn. Human can discuss details, request changes or independent advice, or approve in a subsequent message. If review is requested, Reviewer may inspect the unapproved draft. Findings return to Human and Planner, followed by a separate final human approval. Material changes reopen the applicable checkpoint.
 
 The sequence below shows the order of the two approvals. Every drafting and design activity belongs to the same Planner; the Reviewer only supplies advice. The implementation handoff is permitted only after both current human approvals and the plan validation gate pass.
 
@@ -53,11 +53,11 @@ sequenceDiagram
     participant R as Optional Plan Reviewer
     participant I as Implementor
     loop Until the current intent is explicitly approved
-        H->>P: Intent discussion and feedback
-        P->>P: Investigate feasibility and refine intent
-        P-->>H: INTENT.md draft and revision
-        Note over H,P: Stop for human decision
-        H->>P: Request changes or approve current intent
+        H->>P: Discuss intent and authorize drafting
+        P->>P: Investigate feasibility and write draft
+        P-->>H: On-disk INTENT.md draft and revision
+        Note over H,P: End drafting turn
+        H->>P: Review the file, then request changes or approve the revision
     end
     loop Until the current plan is explicitly approved
         P->>P: Technical design and actionable planning
