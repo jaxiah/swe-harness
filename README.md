@@ -6,6 +6,26 @@ You work with one Planner to clarify the goal and design the change. You approve
 
 Run each role in a session you start yourself, or let the Planner coordinate native subagents. You keep both approval decisions in either mode. For small, well-defined changes, work directly with your coding agent.
 
+## Two engineering loops
+
+```mermaid
+flowchart TB
+    subgraph Design["Design loop"]
+        direction LR
+        Human["Human"] <-->|Discuss and revise| Planner["Planner"]
+        Reviewer["Optional Plan Reviewer"] -.->|Advises| Human
+    end
+    subgraph Execution["Execution loop"]
+        direction LR
+        Implementor["Implementor"] -->|Code and evidence| Verifier["Independent Verifier"]
+        Verifier -->|Implementation feedback| Implementor
+    end
+    Design -->|Human approves intent, then plan| Execution
+    Execution -->|Verification passes| Delivery["Delivery"]
+```
+
+Feedback on the intent or design goes back to the Planner. See the [full architecture and approval sequence](DESIGN.md#2-two-engineering-loops).
+
 ## Quickstart
 
 ### 1. Install for your coding agent
